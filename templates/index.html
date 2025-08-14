@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!--
+VLSM Subnet Calculator - Web Interface Template
+
+Professional HTML template for the VLSM calculator web interface.
+Features responsive design, modern styling, and comprehensive form validation.
+
+Components:
+- Header with title and description
+- Network configuration form with parent network input
+- Subnet requirements table (up to 5 subnets)
+- Results display with allocated subnets table
+- Free blocks listing
+- Error handling with user-friendly messages
+
+Author: Network Group
+Version: 1.0.0
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLSM Subnet Calculator - Professional Network Planning Tool</title>
+    <style>
+        /* ==========================================
+         * VLSM Calculator - Professional Styling
+         * ==========================================
+         * Modern responsive CSS for the VLSM calculator interface
+         * Features: Clean design, accessibility, mobile support
+         */
+
+        /* === LAYOUT AND TYPOGRAPHY === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* === HEADERS === */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* === FORM STYLING === */
+        .form-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .subnet-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .subnet-table th, .subnet-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .subnet-table th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        .subnet-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .subnet-table input {
+            border: 1px solid #ccc;
+            padding: 5px;
+            width: 100%;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-center {
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* === STATUS MESSAGES === */
+        .error {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #c0392b;
+        }
+
+        .result {
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        /* === RESULTS DISPLAY === */
+        .result-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        .result-table th, .result-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .result-table th {
+            background-color: #27ae60;
+            color: white;
+            font-weight: bold;
+        }
+
+        .result-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .free-blocks {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #95a5a6;
+        }
+
+        .free-blocks h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .free-blocks ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .free-blocks li {
+            margin: 5px 0;
+            font-family: monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        /* === UTILITY CLASSES === */
+        .monospace {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .description {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .description p {
+            margin: 5px 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         MAIN CONTAINER - VLSM Calculator Interface
+         ========================================== -->
+    <div class="container">
+        <!-- Page Header -->
+        <h1>VLSM Subnet Calculator</h1>
+
+        <!-- Application Description -->
+        <div class="description">
+            <p><strong>Variable Length Subnet Masking (VLSM) Calculator</strong></p>
+            <p>Enter a parent network and subnet requirements. The calculator will optimally allocate subnets using VLSM principles.</p>
+            <p><strong>Example:</strong> Parent: 10.10.0.0/16, Subnets: HQ=500 hosts, Branch A=120 hosts, etc.</p>
+        </div>
+
+        <!-- Error Message Display -->
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- ==========================================
+             NETWORK CONFIGURATION FORM
+             ========================================== -->
+        <div class="form-section">
+            <h2>Network Configuration</h2>
+            <form method="post" action="/calc">
+                <!-- Parent Network Input -->
+                <div class="form-group">
+                    <label for="parent">Parent Network (CIDR):</label>
+                    <input type="text" id="parent" name="parent"
+                           value="{{ form_data.parent if form_data else '10.10.0.0/16' }}"
+                           placeholder="e.g., 10.10.0.0/16" required>
+                </div>
+
+                <!-- Subnet Requirements Table -->
+                <div class="form-group">
+                    <label>Subnet Requirements:</label>
+                    <table class="subnet-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50%;">Subnet Name</th>
+                                <th style="width: 50%;">Required Hosts</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in range(5) %}
+                            <tr>
+                                <td>
+                                    <input type="text" name="subnet_name_{{ i + 1 }}"
+                                           value="{{ form_data.subnets[i].name if form_data and form_data.subnets[i] else '' }}"
+                                           placeholder="e.g., HQ, Branch A, CCTV">
+                                </td>
+                                <td>
+                                    <input type="number" name="subnet_hosts_{{ i + 1 }}" min="1"
+                                           value="{{ form_data.subnets[i].hosts if form_data and form_data.subnets[i] else '' }}"
+                                           placeholder="e.g., 500, 120, 50">
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-center">Calculate VLSM</button>
+            </form>
+        </div>
+
+        <!-- ==========================================
+             CALCULATION RESULTS DISPLAY
+             ========================================== -->
+        {% if result %}
+        <div class="result-section">
+            <!-- Success Message -->
+            <div class="result">
+                <strong>Success!</strong> VLSM calculation completed for parent network: <span class="monospace">{{ result.parent }}</span>
+            </div>
+
+            <!-- Allocated Subnets Table -->
+            <h2>Allocated Subnets</h2>
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Network (CIDR)</th>
+                        <th>Subnet Mask</th>
+                        <th>Broadcast</th>
+                        <th>First Usable</th>
+                        <th>Last Usable</th>
+                        <th>Host Capacity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subnet in result.allocated %}
+                    <tr>
+                        <td><strong>{{ subnet.name }}</strong></td>
+                        <td class="monospace">{{ subnet.network }}</td>
+                        <td class="monospace">{{ subnet.mask }}</td>
+                        <td class="monospace">{{ subnet.broadcast }}</td>
+                        <td class="monospace">{{ subnet.first_usable or 'N/A' }}</td>
+                        <td class="monospace">{{ subnet.last_usable or 'N/A' }}</td>
+                        <td><strong>{{ subnet.host_capacity }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Free Blocks Display -->
+            {% if result.free_blocks %}
+            <div class="free-blocks">
+                <h3>Remaining Free Blocks</h3>
+                <p>The following network blocks remain unallocated and available for future use:</p>
+                <ul>
+                    {% for block in result.free_blocks %}
+                    <li>{{ block }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% else %}
+            <div class="free-blocks">
+                <h3>Network Utilization</h3>
+                <p><strong>100% utilized</strong> - No free blocks remaining in the parent network.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- ==========================================
+             FOOTER
+             ========================================== -->
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; color: #7f8c8d;">
+            <p>VLSM Subnet Calculator | FastAPI Implementation</p>
+            <p><em>Efficiently allocates variable-length subnets with optimal address space utilization</em></p>
+        </div>
+    </div>
+</body>
+</html>

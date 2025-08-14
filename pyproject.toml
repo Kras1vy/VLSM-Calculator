@@ -1,0 +1,27 @@
+[project]
+name = "vlsm-calculator"
+version = "1.0.0"
+description = "VLSM Subnet Calculator with FastAPI"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn==0.30.0",
+    "jinja2==3.1.4",
+    "python-multipart==0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "isort",
+    "flake8",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+line_length = 100
